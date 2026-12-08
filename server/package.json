@@ -1,0 +1,26 @@
+{
+  "name": "electroghar-server",
+  "version": "1.0.0",
+  "description": "ElectroGhar API \u2014 used-laptop e-commerce backend",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "setup:admin": "node scripts/setup-admin.js",
+    "test": "node test/admin.test.js && node test/client-auth.test.js && node test/category-actions.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.2",
+    "pg": "^8.23.0"
+  }
+}
