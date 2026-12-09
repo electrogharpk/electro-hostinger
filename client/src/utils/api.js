@@ -1,4 +1,17 @@
-export const API_BASE = import.meta.env.VITE_API_URL || "/api";
+const configuredApiBase = import.meta.env.VITE_API_URL || "/api";
+const canonicalSiteOrigins = new Set([
+  "https://electroghar.pk",
+  "https://www.electroghar.pk",
+]);
+
+// The canonical domain's Vercel API deployment is currently failing to reach
+// Supabase. Use the healthy production alias for browser requests on that site.
+export const API_BASE =
+  typeof window !== "undefined" &&
+  canonicalSiteOrigins.has(window.location.origin) &&
+  configuredApiBase === "/api"
+    ? "https://electrogharv1.vercel.app/api"
+    : configuredApiBase;
 
 /**
  * Fetch wrapper with error handling
