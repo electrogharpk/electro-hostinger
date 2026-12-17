@@ -34,17 +34,28 @@ const allowedOrigins = process.env.CLIENT_URL
   ? process.env.CLIENT_URL.split(",").map((s) => s.trim())
   : ["*"];
 
-app.use(
-  cors({
-    origin: (origin, cb) => {
-      if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
-        return cb(null, true);
-      }
-      cb(new Error("Not allowed by CORS"));
-    },
-    credentials: true,
-  })
-);
+const corsMiddleware = cors({
+  origin: (origin, cb) => {
+    if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
+      return cb(null, true);
+    }
+    cb(new Error("Not allowed by CORS"));
+  },
+  credentials: true,
+});
+
+app.use((req, res, next) => {
+  const origin = req.get("origin");
+  const host = req.get("host");
+  if (origin && host) {
+    try {
+      if (new URL(origin).host.toLowerCase() === host.toLowerCase()) return next();
+    } catch {
+      // Let the CORS middleware reject malformed or disallowed origins.
+    }
+  }
+  corsMiddleware(req, res, next);
+});
 app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
