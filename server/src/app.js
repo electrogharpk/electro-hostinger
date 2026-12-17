@@ -16,6 +16,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
+const clientDistPath = path.resolve(__dirname, "../../client/dist");
 
 import { catalogAdminRoutes } from "./routes/catalogAdmin.js";
 import { supabase } from "./config/supabase.js";
@@ -84,6 +85,7 @@ app.use("/api/blogs", blogRoutes);
 app.use("/api/blog-categories", blogCategoryRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use(seoRoutes);
+app.use(express.static(clientDistPath, { index: false, maxAge: "1h" }));
 app.use(pageRoutes);
 
 // ── 404 Handler ─────────────────────────────────────────────────────────────

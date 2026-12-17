@@ -12,7 +12,7 @@
     "dev:client": "cd client && npm run dev",
     "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
     "install:all": "cd server && npm install && cd ../client && npm install",
-    "build": "cd client && npm run build",
+    "build": "npm --prefix client ci && npm --prefix client run build",
     "start": "node server/src/index.js",
     "test:seo": "npm run build && cd server && node test/seo.test.js"
   },
@@ -23,11 +23,17 @@
     "dotenv": "^16.4.5",
     "express": "^4.21.0",
     "helmet": "^7.1.0",
-    "morgan": "^1.10.0",
-    "multer": "^1.4.5-lts.1",
+    "morgan": "^1.12.1",
+    "multer": "^2.3.0",
     "pg": "^8.23.0"
   },
   "devDependencies": {
     "concurrently": "^9.0.0"
+  },
+  "overrides": {
+    "body-parser": "1.20.9",
+    "qs": "6.16.1",
+    "proxy-addr": "2.0.8",
+    "shell-quote": "1.11.0"
   }
 }
